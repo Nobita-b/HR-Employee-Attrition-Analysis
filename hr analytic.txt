@@ -1,0 +1,41 @@
+
+1. Total Headcount
+
+Total Headcount =
+DISTINCTCOUNT(HR_Employee_Analysis_Final[ID])
+
+
+2. Attrition Rate
+
+Attrition Rate =
+DIVIDE(
+    CALCULATE(
+        DISTINCTCOUNT(HR_Employee_Analysis_Final[ID]),
+        HR_Employee_Analysis_Final[Employment Status] = "Terminated"
+    ),
+    DISTINCTCOUNT(HR_Employee_Analysis_Final[ID])
+)
+
+
+3. Employees Left
+
+Employees Left =
+CALCULATE(
+    DISTINCTCOUNT(HR_Employee_Analysis_Final[ID]),
+    HR_Employee_Analysis_Final[Employment Status] = "Terminated"
+)
+
+
+4. Active Employees
+
+Active Employees =
+CALCULATE(
+    DISTINCTCOUNT(HR_Employee_Analysis_Final[ID]),
+    HR_Employee_Analysis_Final[Employment Status] = "Active"
+)
+
+
+5. Average Performance
+
+Average Performance =
+AVERAGE(HR_Employee_Analysis_Final[Performance Review])
